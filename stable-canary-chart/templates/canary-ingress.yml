@@ -11,7 +11,7 @@ metadata:
 spec:
   ingressClassName: {{ .Values.ingress.className }}
   rules:
-    - host: www.example.com
+    - host: www.example2.com
       http:
         paths:
           - path: "/"

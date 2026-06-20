@@ -38,13 +38,15 @@ ingress:
   enabled: true # this is for both ingress
   className: "nginx" # this is for both ingress
 
+  stableEnabled: true # would be false if the canary is 100%
   stableSVC: # this for main stable - ingress
+
     name: stable-svc
 
   canaryEnabled: true # this is for canary temp ingress
   canarySVC:
     name: canary-svc
-    weight: 95
+    weight: 40
 
 
 

@@ -1,15 +1,15 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ include "blue-green-chart.fullname" . }}-green
+  name: {{ include "stable-canary-chart.fullname" . }}-green
   labels:
-    {{- include "blue-green-chart.labels" . | nindent 4 }}
+    {{- include "stable-canary-chart.labels" . | nindent 4 }}
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
-      {{- include "blue-green-chart.selectorLabels" . | nindent 6 }}
-      app: green 
+      {{- include "stable-canary-chart.selectorLabels" . | nindent 6 }}
+      app: canary 
   template:
     metadata:
       {{- with .Values.podAnnotations }}
@@ -17,8 +17,8 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
-        app: green 
-        {{- include "blue-green-chart.labels" . | nindent 8 }}
+        app: canary 
+        {{- include "stable-canary-chart.labels" . | nindent 8 }}
         {{- with .Values.podLabels }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
@@ -42,4 +42,4 @@ spec:
       volumes:
         - name: configmap-vol
           configMap: 
-            name: green-configmap
+            name: canary-configmap

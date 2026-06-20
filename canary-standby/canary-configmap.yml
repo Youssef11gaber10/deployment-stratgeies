@@ -1,15 +1,15 @@
 kind: ConfigMap
 apiVersion: v1
 metadata:
-  name: green-configmap
+  name: canary-configmap
 data:
   index.html:
     <html>
       <head>
-        <title>Green</title>
+        <title>canary</title>
       </head>
       <body>
-        <h1 style="color:yellow">canary</h1>
+        <h1 style="color:gold; background-color:black;">canary</h1>
       </body>
     </html>
   
